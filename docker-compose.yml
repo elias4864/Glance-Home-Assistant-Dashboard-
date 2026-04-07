@@ -1,0 +1,14 @@
+services:
+  glance:
+    container_name: glance
+    image: glanceapp/glance
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Zurich
+      
+    volumes:
+      - ./config/glance.yml:/app/config/glance.yml
+      - ./assets:/app/assets
+    ports:
+      - 8080:8080
+    env_file: .env
